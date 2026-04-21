@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, jsonify
 import pandas as pd
 from rapidfuzz import process
+import os
 
 app = Flask(__name__)
 
@@ -60,13 +61,13 @@ def get_results(query):
 
     query = normalize_query(query)
 
-    # 🔥 1. DIRECT CATEGORY MATCH
+    # 🔥 DIRECT CATEGORY MATCH
     for t in product_types:
         if query in t:
             products = data[data['type'] == t]['product'].unique()
             return [process_product(p) for p in products]
 
-    # 🔥 2. FUZZY CATEGORY MATCH (SPELL CORRECTION)
+    # 🔥 FUZZY CATEGORY MATCH
     matches = process.extract(query, product_types, limit=1, score_cutoff=50)
 
     if matches:
@@ -82,7 +83,6 @@ def get_results(query):
 def suggest():
     q = request.args.get("q", "").lower().strip()
 
-    # show only after 3 letters
     if len(q) < 3:
         return jsonify([])
 
@@ -90,12 +90,10 @@ def suggest():
 
     suggestions = []
 
-    # 🔥 DIRECT CATEGORY MATCH
     for t in product_types:
         if q in t:
             suggestions.append(t)
 
-    # 🔥 FUZZY CATEGORY MATCH
     if not suggestions:
         matches = process.extract(q, product_types, limit=1, score_cutoff=50)
         for m in matches:
@@ -117,6 +115,7 @@ def index():
     return render_template("index.html", results=results, query=query)
 
 
-# ---------------- RUN ----------------
+# ---------------- RUN (DEPLOYMENT FIX) ----------------
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 8080))
+    app.run(host="0.0.0.0", port=port)
