@@ -7,60 +7,64 @@
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-
-/* BODY */
 body {
     margin:0;
-    font-family: 'Segoe UI';
-    background: linear-gradient(270deg,#0f2027,#203a43,#2c5364);
-    background-size: 600% 600%;
-    animation: gradientMove 10s ease infinite;
+    font-family:'Segoe UI';
+    background: linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1c1c1c);
+    background-size:400% 400%;
+    animation:gradientMove 10s ease infinite;
     color:white;
 }
 
-/* BACKGROUND ANIMATION */
 @keyframes gradientMove {
-    0%{background-position:0% 50%}
-    50%{background-position:100% 50%}
-    100%{background-position:0% 50%}
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
 }
 
-/* FLOATING ICONS */
-.icons i {
-    position:absolute;
-    font-size:25px;
-    opacity:0.15;
-    animation: float 10s linear infinite;
+.top-bar {
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:65px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
 }
 
-.icons i:nth-child(1){left:10%}
-.icons i:nth-child(2){left:30%}
-.icons i:nth-child(3){left:50%}
-.icons i:nth-child(4){left:70%}
-.icons i:nth-child(5){left:90%}
-
-@keyframes float {
-    0%{bottom:-50px}
-    100%{bottom:110%}
+.cart-icon {
+    cursor:pointer;
+    font-size:22px;
 }
 
-/* HEADER */
+.cart-count {
+    background:red;
+    border-radius:50%;
+    padding:3px 7px;
+    margin-left:5px;
+}
+
+.cart-box {
+    position:fixed;
+    top:80px;
+    right:20px;
+    width:300px;
+    background:white;
+    color:black;
+    border-radius:10px;
+    padding:10px;
+    display:none;
+    max-height:400px;
+    overflow-y:auto;
+}
+
 .header {
     text-align:center;
-    margin-top:60px;
+    margin-top:120px;
 }
 
-.header i {
-    font-size:60px;
-    color:#ff9800;
-    animation:bounce 2s infinite;
-}
-
-@keyframes bounce {
-    50%{transform:translateY(-10px)}
-}
-
-/* SEARCH */
 .search {
     text-align:center;
     margin:30px;
@@ -72,14 +76,10 @@ body {
     width:350px;
     border-radius:30px;
     border:none;
-    outline:none;
-    transition:0.3s;
 }
 
-/* 🔥 GLOW EFFECT */
 .search input:focus {
-    box-shadow:0 0 15px #ff9800, 0 0 30px #ff9800;
-    transform:scale(1.03);
+    box-shadow:0 0 20px #ff9800;
 }
 
 .search button {
@@ -88,69 +88,54 @@ body {
     background:#ff9800;
     border:none;
     color:white;
-    margin-left:10px;
-    cursor:pointer;
 }
 
-/* SUGGESTIONS */
-#suggestions {
+.suggestions {
+    position:absolute;
+    top:55px;
+    left:50%;
+    transform:translateX(-50%);
     width:350px;
     background:white;
     color:black;
-    position:absolute;
-    left:50%;
-    transform:translateX(-50%);
-    top:60px;
     border-radius:10px;
-    z-index:1000;
-    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    display:none;
 }
 
-#suggestions div {
+.suggestions div {
     padding:10px;
     cursor:pointer;
 }
 
-#suggestions div:hover {
-    background:#eee;
-}
-
-/* PRODUCT CARD */
 .card {
     background:rgba(255,255,255,0.12);
-    backdrop-filter: blur(12px);
     margin:25px auto;
     padding:25px;
     width:85%;
     border-radius:15px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.3);
-    transition:0.3s;
 }
 
-.card:hover {
-    transform:translateY(-5px);
+.best {
+    background:rgba(0,255,100,0.2);
+    border:2px solid #00ff99;
 }
 
-/* TABLE */
-table {
-    width:100%;
-    border-collapse:collapse;
-    margin-top:10px;
+.badge {
+    background:#00ff99;
+    color:black;
+    padding:5px 10px;
+    border-radius:10px;
 }
 
-td,th {
-    padding:12px;
-    text-align:center;
+table { width:100%; }
+td,th { padding:14px; text-align:center; }
+
+.platform-link {
+    color:#00e6ff;
+    text-decoration:none;
+    display:block;
 }
 
-th {
-    background:rgba(255,255,255,0.2);
-}
-
-/* STAR */
-.star { color:gold; }
-
-/* BUTTON */
 .btn {
     background:#28a745;
     color:white;
@@ -159,101 +144,50 @@ th {
     border-radius:5px;
     cursor:pointer;
 }
-
-/* CART */
-.cart-icon {
-    position:fixed;
-    top:20px;
-    right:30px;
-    font-size:28px;
-    cursor:pointer;
-}
-
-.cart-count {
-    background:red;
-    border-radius:50%;
-    padding:3px 7px;
-    font-size:12px;
-    position:absolute;
-    top:-10px;
-    right:-10px;
-}
-
-.cart-box {
-    position:fixed;
-    top:60px;
-    right:20px;
-    width:250px;
-    background:white;
-    color:black;
-    border-radius:10px;
-    display:none;
-    padding:10px;
-}
-
-.cart-box ul {
-    list-style:none;
-    padding:0;
-}
-
-.cart-box li {
-    display:flex;
-    justify-content:space-between;
-}
-
-.remove-btn {
-    background:red;
-    color:white;
-    border:none;
-}
-
 </style>
 </head>
 
 <body>
 
-<!-- CART -->
-<div class="cart-icon" onclick="toggleCart()">
-<i class="fa fa-shopping-cart"></i>
-<span class="cart-count" id="cartCount">0</span>
+<div class="top-bar">
+<div>👤 {{ user }}</div>
+
+<div>
+<span class="cart-icon" onclick="toggleCart()">
+🛒 <span id="cartCount" class="cart-count">0</span>
+</span>
+
+<a href="/logout" style="margin-left:15px;color:white;">Logout</a>
+</div>
 </div>
 
-<div class="cart-box" id="cartBox">
-<h4>Your Cart</h4>
+<!-- CART -->
+<div id="cartBox" class="cart-box">
+<h4>Cart</h4>
 <ul id="cartItems"></ul>
 </div>
 
-<!-- FLOATING ICONS -->
-<div class="icons">
-<i class="fa fa-mobile"></i>
-<i class="fa fa-laptop"></i>
-<i class="fa fa-shopping-cart"></i>
-<i class="fa fa-tv"></i>
-<i class="fa fa-headphones"></i>
-</div>
-
-<!-- HEADER -->
 <div class="header">
-<i class="fa fa-cart-shopping"></i>
 <h1>Smart Price Finder</h1>
 <p>Compare Prices Instantly</p>
 </div>
 
-<!-- SEARCH -->
 <div class="search">
 <form method="POST">
-<input type="text" id="searchInput" name="query"
-value="{{ query }}" placeholder="Search category...">
+<input type="text" id="searchBox" name="query" placeholder="Search products...">
 <button>Search</button>
 </form>
 
-<div id="suggestions"></div>
+<div id="suggestions" class="suggestions"></div>
 </div>
 
 <!-- RESULTS -->
 {% for product in results %}
 <div class="card">
-<h2>{{ product.name }}</h2>
+
+<h2>{{ product.name }}
+<span class="badge">Best Deal</span>
+</h2>
 
 <table>
 <tr>
@@ -264,85 +198,147 @@ value="{{ query }}" placeholder="Search category...">
 </tr>
 
 {% for row in product.details %}
-<tr>
-<td>{{ row.platform }}</td>
-<td>₹{{ row.price }}</td>
+<tr class="{% if row.platform == product.best.platform %}best{% endif %}">
 
 <td>
-{% for i in range(1,6) %}
-{% if i <= row.rating|round(0,'floor') %}
-<i class="fa fa-star star"></i>
-{% else %}
-<i class="fa fa-star" style="color:#555"></i>
-{% endif %}
-{% endfor %}
+{{ row.platform }}
+<a class="platform-link"
+href="https://www.{{ row.platform|lower|replace(' ','') }}.com"
+target="_blank">
+Visit Website
+</a>
 </td>
 
+<td>₹{{ row.price }}</td>
+
+<td>{{ row.rating }}</td>
+
 <td>
-<button class="btn" onclick="addToCart('{{ product.name }}')">
+<button class="btn"
+onclick="addToCart('{{ product.name }}','{{ row.platform }}')">
 Add
 </button>
 </td>
+
 </tr>
 {% endfor %}
 </table>
+
 </div>
 {% endfor %}
 
 <script>
-let cart=[];
 
-function addToCart(item){
-    cart.push(item);
+/* CART */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function saveCart(){
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function addToCart(name, platform){
+    let item = cart.find(i=>i.name===name && i.platform===platform);
+
+    if(item){ item.qty++; }
+    else{ cart.push({name, platform, qty:1}); }
+
+    saveCart();
     updateCart();
 }
 
 function updateCart(){
     let list=document.getElementById("cartItems");
     list.innerHTML="";
+
     cart.forEach((item,i)=>{
         let li=document.createElement("li");
-        li.innerHTML=item + `<button class="remove-btn" onclick="removeItem(${i})">❌</button>`;
+
+        li.innerHTML=`
+        <div style="display:flex; justify-content:space-between;">
+            <div>
+                <b>${item.name}</b><br>
+                <small>${item.platform}</small>
+            </div>
+            <div>
+                <button onclick="decreaseQty(${i})">−</button>
+                ${item.qty}
+                <button onclick="increaseQty(${i})">+</button>
+                <button onclick="removeItem(${i})" style="background:red;color:white;">
+                    <i class="fa fa-trash"></i>
+                </button>
+            </div>
+        </div>
+        `;
         list.appendChild(li);
     });
-    document.getElementById("cartCount").innerText=cart.length;
+
+    document.getElementById("cartCount").innerText =
+    cart.reduce((s,i)=>s+i.qty,0);
+}
+
+function increaseQty(i){
+    cart[i].qty++;
+    saveCart();
+    updateCart();
+}
+
+function decreaseQty(i){
+    if(cart[i].qty>1){
+        cart[i].qty--;
+    } else {
+        cart.splice(i,1);
+    }
+    saveCart();
+    updateCart();
 }
 
 function removeItem(i){
     cart.splice(i,1);
+    saveCart();
     updateCart();
 }
 
+/* 🔥 FIXED: TOGGLE CART */
 function toggleCart(){
-    let box=document.getElementById("cartBox");
-    box.style.display = box.style.display==="block"?"none":"block";
+    let box = document.getElementById("cartBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
 }
 
-/* SUGGEST */
-const input=document.getElementById("searchInput");
-const box=document.getElementById("suggestions");
+/* close cart when clicking outside */
+document.addEventListener("click", function(e){
+    if(!e.target.closest(".cart-icon") && !e.target.closest("#cartBox")){
+        document.getElementById("cartBox").style.display = "none";
+    }
+});
 
-input.addEventListener("input", function(){
-    let q=this.value;
+window.onload = updateCart;
 
-    if(q.length<3){
-        box.innerHTML="";
+/* AUTOSUGGEST */
+const box = document.getElementById("searchBox");
+const sug = document.getElementById("suggestions");
+
+box.addEventListener("input", () => {
+    let q = box.value;
+
+    if(q.length < 2){
+        sug.style.display="none";
         return;
     }
 
     fetch(`/suggest?q=${q}`)
     .then(res=>res.json())
     .then(data=>{
-        box.innerHTML="";
+        sug.innerHTML="";
         data.forEach(item=>{
             let div=document.createElement("div");
             div.innerText=item;
             div.onclick=()=>{
-                input.value=item;
-                box.innerHTML="";
+                box.value=item;
+                sug.style.display="none";
             };
-            box.appendChild(div);
+            sug.appendChild(div);
         });
+        sug.style.display="block";
     });
 });
 </script>

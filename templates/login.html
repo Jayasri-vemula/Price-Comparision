@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI';
+    background: linear-gradient(-45deg,#0f2027,#203a43,#2c5364);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+@keyframes bgMove {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container {
+    background:rgba(255,255,255,0.1);
+    padding:40px;
+    border-radius:15px;
+    backdrop-filter: blur(10px);
+    text-align:center;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+input {
+    padding:12px;
+    margin:10px;
+    width:250px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+}
+
+input:focus {
+    box-shadow:0 0 10px #ff9800;
+}
+
+button {
+    padding:12px 20px;
+    background:#ff9800;
+    border:none;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#e68900;
+}
+
+a {
+    color:#00e6ff;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Login</h1>
+
+<form method="POST">
+<input type="text" name="username" placeholder="Username" required><br>
+<input type="password" name="password" placeholder="Password" required><br>
+<button>Login</button>
+</form>
+
+<p>{{ error }}</p>
+
+<a href="/register">Create Account</a>
+</div>
+
+</body>
+</html>
